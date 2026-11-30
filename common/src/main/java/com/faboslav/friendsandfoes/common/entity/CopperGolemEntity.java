@@ -8,7 +8,6 @@ import com.faboslav.friendsandfoes.common.init.FriendsAndFoesEntityDataSerialize
 import com.faboslav.friendsandfoes.common.init.FriendsAndFoesMemoryModuleTypes;
 import com.faboslav.friendsandfoes.common.init.FriendsAndFoesSoundEvents;
 import com.faboslav.friendsandfoes.common.mixin.LimbAnimatorAccessor;
-import com.faboslav.friendsandfoes.common.network.packet.SyncCopperGolemWalkAnimationPacket;
 import com.faboslav.friendsandfoes.common.tag.FriendsAndFoesTags;
 import com.faboslav.friendsandfoes.common.util.MovementUtil;
 import com.faboslav.friendsandfoes.common.util.animation.AnimationMath;
@@ -99,8 +98,6 @@ public final class CopperGolemEntity extends AbstractGolem
 	public final AnimationState spinHeadAnimationState = new AnimationState();
 	public final AnimationState pressButtonUpAnimationState = new AnimationState();
 	public final AnimationState pressButtonDownAnimationState = new AnimationState();
-
-	private boolean walkAnimationSyncedToServer;
 
 	public int getCurrentAnimationTick() {
 		return this.entityData.get(POSE_TICKS);
@@ -899,7 +896,7 @@ public final class CopperGolemEntity extends AbstractGolem
 	}
 
 	private void becomeStatue() {
-		SyncCopperGolemWalkAnimationPacket.sendToServer(this.getUUID(), this.walkAnimation.position(), this.walkAnimation.speed());
+		this.setWalkAnimation(this.walkAnimation.position(), this.walkAnimation.speed());
 		this.setCurrentAnimationTick(this.getCurrentPoseAnimationTick());
 		this.setEntitySnapshot(this.takeEntitySnapshot());
 	}

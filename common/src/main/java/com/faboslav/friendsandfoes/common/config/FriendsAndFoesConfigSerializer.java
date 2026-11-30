@@ -25,9 +25,9 @@ public final class FriendsAndFoesConfigSerializer
 					field.setAccessible(true);
 					field.set(config, field.get(loadedConfig));
 				}
-			} else {
-				save();
 			}
+
+			save();
 		} catch (Exception e) {
 			FriendsAndFoes.getLogger().error("Failed to save config.", e);
 		}

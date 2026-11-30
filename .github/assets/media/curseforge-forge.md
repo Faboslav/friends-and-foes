@@ -308,7 +308,7 @@
 <hr>
 
 <p style="font-size: 18px;">
-	Ever wanted to ride a <a href="https://github.com/Faboslav/friends-and-foes/wiki/Zombie-Horse-(Trap)">Zombie Horse</a>? If so, approach one during a thunderstorm, and magic may happen – you might even catch a glimpse of the four horsemen."
+	Ever wanted to ride a <a href="https://github.com/Faboslav/friends-and-foes/wiki/Zombie-Horse-(Trap)">Zombie Horse</a>? If so, approach one during a thunderstorm, and magic may happen, you might even catch a glimpse of the four horsemen.
 </p>
 
 <p align="center" style="text-align: center;">

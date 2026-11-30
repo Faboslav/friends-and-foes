@@ -10,10 +10,6 @@ import com.teamresourceful.resourcefullib.common.network.Network;
 /*import com.teamresourceful.resourcefullib.common.network.NetworkChannel;
 *///?}
 
-//? if <= 1.21.8 {
-/*import com.faboslav.friendsandfoes.common.network.packet.SyncCopperGolemWalkAnimationPacket;
-*///?}
-
 public final class MessageHandler
 {
 	//? if >= 1.21.1 {
@@ -25,9 +21,5 @@ public final class MessageHandler
 	public static void init() {
 		DEFAULT_CHANNEL.register(MoobloomVariantsSyncPacket.TYPE);
 		DEFAULT_CHANNEL.register(TotemEffectPacket.TYPE);
-
-		//? if <= 1.21.8 {
-		/*DEFAULT_CHANNEL.register(SyncCopperGolemWalkAnimationPacket.TYPE);
-		*///?}
 	}
 }

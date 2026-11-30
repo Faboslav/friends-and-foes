@@ -1,3 +1,8 @@
+## 5.0.6
+
+- Fixed server crash when copper golem fully oxidizes
+- Fixed new config options not being added to existing config files
+
 ## 5.0.5
 
 - Fixed client being kicked when joining servers without the mod

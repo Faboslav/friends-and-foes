@@ -111,7 +111,18 @@ jobs:
                     sudo apt-get update
                     sudo apt-get install -y libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers
 
+            -   name: "Check mc-runtime-test-mod release"
+                id: runtime-test-mod
+                run: |
+                    if curl -sf -o /dev/null -H "Authorization: Bearer ${{ github.token }}" "https://api.github.com/repos/headlesshq/mc-runtime-test-mod/releases/tags/${{ matrix.version }}-latest"; then
+                        echo "available=true" >> $GITHUB_OUTPUT
+                    else
+                        echo "::warning::mc-runtime-test-mod has no ${{ matrix.version }} release yet, skipping the client run"
+                        echo "available=false" >> $GITHUB_OUTPUT
+                    fi
+
             -   name: Run ${{ matrix.version }} ${{ matrix.mod_loader }} client
+                if: ${{ steps.runtime-test-mod.outputs.available == 'true' }}
                 uses: headlesshq/mc-runtime-test@dfc8a2a0145f723b01abda5e1cf59eaba516d128 # v5.0.0
                 with:
                     mc: ${{ matrix.version }}

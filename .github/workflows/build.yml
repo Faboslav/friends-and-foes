@@ -113,8 +113,10 @@ jobs:
 
             -   name: "Check mc-runtime-test-mod release"
                 id: runtime-test-mod
+                env:
+                    GH_TOKEN: ${{ github.token }}
                 run: |
-                    if curl -sf -o /dev/null -H "Authorization: Bearer ${{ github.token }}" "https://api.github.com/repos/headlesshq/mc-runtime-test-mod/releases/tags/${{ matrix.version }}-latest"; then
+                    if curl -sf -o /dev/null -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/headlesshq/mc-runtime-test-mod/releases/tags/${{ matrix.version }}-latest"; then
                         echo "available=true" >> $GITHUB_OUTPUT
                     else
                         echo "::warning::mc-runtime-test-mod has no ${{ matrix.version }} release yet, skipping the client run"

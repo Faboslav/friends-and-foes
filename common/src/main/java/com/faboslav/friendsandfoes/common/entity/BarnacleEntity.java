@@ -506,7 +506,7 @@ public final class BarnacleEntity extends Monster
 
 	public float getTentacleExtension(float partialTick) {
 		float tickDirection = this.hasTentacleTarget() ? partialTick : -partialTick * TENTACLE_RETRACT_SPEED;
-		return Mth.clamp((this.clientSideTentacleTicks + tickDirection) / TENTACLE_GRAB_DURATION, 0.0F, 1.0F);
+		return Math.clamp((this.clientSideTentacleTicks + tickDirection) / TENTACLE_GRAB_DURATION, 0.0F, 1.0F);
 	}
 
 	public Vec3 getMouthPosition() {

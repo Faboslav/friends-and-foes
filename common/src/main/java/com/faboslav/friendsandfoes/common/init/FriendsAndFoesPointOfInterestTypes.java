@@ -1,11 +1,11 @@
 package com.faboslav.friendsandfoes.common.init;
 
 import com.faboslav.friendsandfoes.common.FriendsAndFoes;
+import com.faboslav.friendsandfoes.common.registry.RegistryEntry;
+import com.faboslav.friendsandfoes.common.registry.RegistryProvider;
+import com.faboslav.friendsandfoes.common.registry.RegistryProviders;
 import java.util.function.Supplier;
 
-import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.Block;
 @SuppressWarnings({"deprecation", "unchecked"})
 public final class FriendsAndFoesPointOfInterestTypes
 {
-	public static final ResourcefulRegistry<PoiType> POINT_OF_INTEREST_TYPES = ResourcefulRegistries.create(BuiltInRegistries.POINT_OF_INTEREST_TYPE, FriendsAndFoes.MOD_ID);
+	public static final RegistryProvider<PoiType> POINT_OF_INTEREST_TYPES = RegistryProviders.create(BuiltInRegistries.POINT_OF_INTEREST_TYPE, FriendsAndFoes.MOD_ID);
 
 	public final static Supplier<PoiType> ACACIA_BEEHIVE = registerPoi("acacia_beehive", FriendsAndFoesBlocks.ACACIA_BEEHIVE, 1, 1);
 	public final static Supplier<PoiType> BAMBOO_BEEHIVE = registerPoi("bamboo_beehive", FriendsAndFoesBlocks.BAMBOO_BEEHIVE, 1, 1);

@@ -4,9 +4,9 @@ import com.faboslav.friendsandfoes.common.FriendsAndFoes;
 import com.faboslav.friendsandfoes.common.init.FriendsAndFoesItems;
 import com.faboslav.friendsandfoes.common.init.FriendsAndFoesParticleTypes;
 import com.faboslav.friendsandfoes.common.network.MessageHandler;
-import com.teamresourceful.resourcefullib.common.network.Packet;
-import com.teamresourceful.resourcefullib.common.network.base.ClientboundPacketType;
-import com.teamresourceful.resourcefullib.common.network.base.PacketType;
+import com.faboslav.friendsandfoes.common.network.Packet;
+import com.faboslav.friendsandfoes.common.network.base.ClientboundPacketType;
+import com.faboslav.friendsandfoes.common.network.base.PacketType;
 import com.faboslav.friendsandfoes.common.util.TotemUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -92,7 +92,7 @@ public record TotemEffectPacket(Item item, int entityId) implements Packet<Totem
 
 		//? if < 1.21.1 {
 		/*@Override
-		public Class<TotemEffectPacket> type() {
+		public Class<TotemEffectPacket> messageClass() {
 			return TotemEffectPacket.class;
 		}
 		*///?}

@@ -27,7 +27,9 @@ public final class MovementUtil
 
 		entity.getMoveControl().setWantedPosition(entity.getX(), entity.getY(), entity.getZ(), 0);
 		entity.getMoveControl().tick();
-		entity.getLookControl().setLookAt(entity.getLookControl().getWantedX(), entity.getLookControl().getWantedY(), entity.getLookControl().getWantedZ());
+		//? if < 26.4 {
+		/*entity.getLookControl().setLookAt(entity.getLookControl().getWantedX(), entity.getLookControl().getWantedY(), entity.getLookControl().getWantedZ());
+		*///?}
 		entity.getLookControl().setLookAt(Vec3.ZERO);
 		entity.getLookControl().tick();
 		entity.getNavigation().setSpeedModifier(0);

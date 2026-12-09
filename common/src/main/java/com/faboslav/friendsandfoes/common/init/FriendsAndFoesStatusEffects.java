@@ -4,10 +4,10 @@ import com.faboslav.friendsandfoes.common.FriendsAndFoes;
 import com.faboslav.friendsandfoes.common.entity.effect.PenguinsGlideStatusEffect;
 import com.faboslav.friendsandfoes.common.entity.effect.ReachStatusEffect;
 import com.faboslav.friendsandfoes.common.mixin.BeaconBlockEntityAccessor;
+import com.faboslav.friendsandfoes.common.registry.RegistryEntry;
+import com.faboslav.friendsandfoes.common.registry.RegistryProvider;
+import com.faboslav.friendsandfoes.common.registry.RegistryProviders;
 import com.faboslav.friendsandfoes.common.versions.VersionedRegistryHolder;
-import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -18,7 +18,7 @@ import java.util.Collections;
 import java.util.HashSet;
 
 //? if >= 1.21.1 {
-import com.teamresourceful.resourcefullib.common.registry.HolderRegistryEntry;
+import com.faboslav.friendsandfoes.common.registry.HolderRegistryEntry;
 
 import java.util.List;
 //?} else {
@@ -31,7 +31,7 @@ import java.util.List;
 @SuppressWarnings({"deprecation", "unchecked"})
 public final class FriendsAndFoesStatusEffects
 {
-	public static final ResourcefulRegistry<MobEffect> STATUS_EFFECTS = ResourcefulRegistries.create(BuiltInRegistries.MOB_EFFECT, FriendsAndFoes.MOD_ID);
+	public static final RegistryProvider<MobEffect> STATUS_EFFECTS = RegistryProviders.create(BuiltInRegistries.MOB_EFFECT, FriendsAndFoes.MOD_ID);
 
 	//? if >= 1.21.1 {
 	public static final HolderRegistryEntry<MobEffect> REACH = STATUS_EFFECTS.registerHolder("reach", () -> new ReachStatusEffect(MobEffectCategory.BENEFICIAL, 0xFE984B));

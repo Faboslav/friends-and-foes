@@ -1,9 +1,9 @@
 package com.faboslav.friendsandfoes.common.versions;
 
-import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
+import com.faboslav.friendsandfoes.common.registry.RegistryEntry;
 
 //? if >= 1.21.1 {
-import com.teamresourceful.resourcefullib.common.registry.HolderRegistryEntry;
+import com.faboslav.friendsandfoes.common.registry.HolderRegistryEntry;
 import net.minecraft.core.Holder;
 //?}
 

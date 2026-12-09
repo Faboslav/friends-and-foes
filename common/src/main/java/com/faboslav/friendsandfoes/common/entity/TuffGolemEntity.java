@@ -52,6 +52,10 @@ import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicReference;
 //?}
 
+//? if >= 26.4 {
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+//?}
+
 //? if >=26.3 {
 import net.minecraft.tags.ItemTags;
 //?} else {
@@ -382,8 +386,13 @@ public final class TuffGolemEntity extends AbstractGolem
 		}
 
 		BlockState blockState = this.level().getBlockState(pos.above());
-		SoundType blockSoundGroup = blockState.is(BlockTags.INSIDE_STEP_SOUND_BLOCKS) ? blockState.getSoundType():state.getSoundType();
+		//? if >= 26.4 {
+		BlockSoundSet blockSoundGroup = blockState.is(BlockTags.INSIDE_STEP_SOUND_BLOCKS) ? blockState.getSounds(this.level()):state.getSounds(this.level());
+		this.playSound(FriendsAndFoesSoundEvents.ENTITY_TUFF_GOLEM_STEP.get(), blockSoundGroup.volume(), 0.75F + this.getRandom().nextFloat() * 0.15F);
+		//?} else {
+		/*SoundType blockSoundGroup = blockState.is(BlockTags.INSIDE_STEP_SOUND_BLOCKS) ? blockState.getSoundType():state.getSoundType();
 		this.playSound(FriendsAndFoesSoundEvents.ENTITY_TUFF_GOLEM_STEP.get(), blockSoundGroup.getVolume(), 0.75F + this.getRandom().nextFloat() * 0.15F);
+		*///?}
 	}
 
 	@Override

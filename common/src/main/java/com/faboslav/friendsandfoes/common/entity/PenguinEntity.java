@@ -255,14 +255,14 @@ public final class PenguinEntity extends Animal {
 
 	private void spawnBubbles() {
 		double speed = this.getDeltaMovement().length();
-		double probability = Mth.clamp(speed * 2.0, 0.15, 1.0) * 0.5;
+		double probability = Math.clamp(speed * 2.0, 0.15, 1.0) * 0.5;
 
 		if (this.random.nextDouble() >= probability) {
 			return;
 		}
 
 		float yRot = this.getYRot();
-		float xRot = Mth.clamp(this.getXRot(), -10.0F, 10.0F);
+		float xRot = Math.clamp(this.getXRot(), -10.0F, 10.0F);
 		Vec3 direction = this.calculateViewVector(xRot, yRot);
 
 		double spread = this.random.nextDouble() * 0.8 * (1.0 + speed);

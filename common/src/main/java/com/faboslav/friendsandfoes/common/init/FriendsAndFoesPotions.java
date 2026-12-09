@@ -1,16 +1,16 @@
 package com.faboslav.friendsandfoes.common.init;
 
 import com.faboslav.friendsandfoes.common.FriendsAndFoes;
+import com.faboslav.friendsandfoes.common.registry.RegistryEntry;
+import com.faboslav.friendsandfoes.common.registry.RegistryProvider;
+import com.faboslav.friendsandfoes.common.registry.RegistryProviders;
 import com.faboslav.friendsandfoes.common.versions.VersionedRegistryHolder;
-import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.alchemy.Potion;
 
 //? if >= 1.21.1 {
-import com.teamresourceful.resourcefullib.common.registry.HolderRegistryEntry;
+import com.faboslav.friendsandfoes.common.registry.HolderRegistryEntry;
 //?}
 
 /**
@@ -19,7 +19,7 @@ import com.teamresourceful.resourcefullib.common.registry.HolderRegistryEntry;
 @SuppressWarnings({"deprecation", "unchecked"})
 public final class FriendsAndFoesPotions
 {
-	public static final ResourcefulRegistry<Potion> POTIONS = ResourcefulRegistries.create(BuiltInRegistries.POTION, FriendsAndFoes.MOD_ID);
+	public static final RegistryProvider<Potion> POTIONS = RegistryProviders.create(BuiltInRegistries.POTION, FriendsAndFoes.MOD_ID);
 
 	//? if >= 1.21.1 {
 	public static final HolderRegistryEntry<Potion> REACHING = POTIONS.registerHolder("reaching", () -> new Potion("reaching", new MobEffectInstance(VersionedRegistryHolder.get(FriendsAndFoesStatusEffects.REACH), FriendsAndFoes.getConfig().crabPotionOfReachingDuration * 20)));

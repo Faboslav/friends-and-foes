@@ -13,7 +13,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.StructureTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -30,6 +29,10 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
+
+//? if < 26.4 {
+/*import net.minecraft.util.Mth;
+*///?}
 
 //? if >= 1.20.5 {
 import net.minecraft.core.component.DataComponents;
@@ -206,13 +209,20 @@ public final class RascalWaitForPlayerTask extends Behavior<RascalEntity>
 
 		for (int i = 0; i < 64; ++i) {
 			double x = rascal.getX() + (rascal.getRandom().nextDouble() - 0.5) * 16.0;
-			double y = Mth.clamp(rascal.getY() + (double) (rascal.getRandom().nextInt(8) - 4), worldBottomY, worldBottomY + logicalHeight - 1);
+			double y = Math.clamp(rascal.getY() + (double) (rascal.getRandom().nextInt(8) - 4), worldBottomY, worldBottomY + logicalHeight - 1);
 			double z = rascal.getZ() + (rascal.getRandom().nextDouble() - 0.5) * 16.0;
 
-			if (!structureAccessor.getStructureWithPieceAt(
+			//? if >= 26.4 {
+			if (structureAccessor.getStructureWithPieceAt(
+				new BlockPos((int) x, (int) y, (int) z),
+				StructureTags.MINESHAFT
+			) == null) {
+			//?} else {
+			/*if (!structureAccessor.getStructureWithPieceAt(
 				new BlockPos((int) x, (int) y, (int) z),
 				StructureTags.MINESHAFT
 			).isValid()) {
+			*///?}
 				continue;
 			}
 

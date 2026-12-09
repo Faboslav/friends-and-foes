@@ -1,10 +1,10 @@
 package com.faboslav.friendsandfoes.neoforge.platform;
 
 import com.faboslav.friendsandfoes.common.init.FriendsAndFoesStructureProcessorTypes;
+import com.faboslav.friendsandfoes.common.registry.RegistryEntry;
 import com.faboslav.friendsandfoes.neoforge.world.processor.IceologerCabinArmorStandProcessor;
 import com.faboslav.friendsandfoes.neoforge.world.processor.IllusionerShackItemFrameProcessor;
 import com.mojang.serialization.MapCodec;
-import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
 
 //? if >=26.2 {
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;

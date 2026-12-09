@@ -1,9 +1,9 @@
 package com.faboslav.friendsandfoes.common.init;
 
 import com.faboslav.friendsandfoes.common.FriendsAndFoes;
-import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistry;
+import com.faboslav.friendsandfoes.common.registry.RegistryEntry;
+import com.faboslav.friendsandfoes.common.registry.RegistryProvider;
+import com.faboslav.friendsandfoes.common.registry.RegistryProviders;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.schedule.Activity;
 
@@ -13,7 +13,7 @@ import net.minecraft.world.entity.schedule.Activity;
 @SuppressWarnings({"deprecation", "unchecked"})
 public final class FriendsAndFoesActivities
 {
-	public static final ResourcefulRegistry<Activity> ACTIVITIES = ResourcefulRegistries.create(BuiltInRegistries.ACTIVITY, FriendsAndFoes.MOD_ID);
+	public static final RegistryProvider<Activity> ACTIVITIES = RegistryProviders.create(BuiltInRegistries.ACTIVITY, FriendsAndFoes.MOD_ID);
 
 	//? if <= 1.21.8 {
 	/*public final static RegistryEntry<Activity> COPPER_GOLEM_SPIN_HEAD = ACTIVITIES.register("copper_golem_spin_head", () -> new Activity("copper_golem_spin_head"));

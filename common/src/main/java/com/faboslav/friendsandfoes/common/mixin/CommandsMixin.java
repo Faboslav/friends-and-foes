@@ -16,7 +16,12 @@ public class CommandsMixin {
 		),
 		require = 0
 	)
-	private boolean performCommandHook(Logger instance) {
+	//? if >= 26.4 {
+	private static boolean performCommandHook(Logger instance)
+	//?} else {
+	/*private boolean performCommandHook(Logger instance)
+	*///?}
+	{
 		return true;
 	}
 }

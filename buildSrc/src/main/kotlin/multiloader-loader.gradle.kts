@@ -95,6 +95,9 @@ tasks {
 			filesMatching("**/*poplar*") {
 				exclude()
 			}
+
+			exclude("**/recipe/brewing/**")
+			exclude("**/worldgen/feature/**")
 		}
 
 		if (project.stonecutterBuild.eval(commonMod.mc, "<1.21.1")) {

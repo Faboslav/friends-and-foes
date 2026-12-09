@@ -1,7 +1,7 @@
 package com.faboslav.friendsandfoes.fabric.modcompat;
 
 //? if trinkets {
-import com.faboslav.friendsandfoes.common.modcompat.ModCompat;
+/*import com.faboslav.friendsandfoes.common.modcompat.ModCompat;
 
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
@@ -15,14 +15,14 @@ import net.minecraft.world.item.ItemStack;
 import eu.pb4.trinkets.api.TrinketSlotAccess;
 import eu.pb4.trinkets.api.TrinketsApi;
 //?} else if >= 26.1 {
-/*import net.minecraft.util.Tuple;
+/^import net.minecraft.util.Tuple;
 import eu.pb4.trinkets.api.TrinketSlotAccess;
 import eu.pb4.trinkets.api.TrinketsApi;
-*///?} else {
-/*import net.minecraft.util.Tuple;
+^///?} else {
+/^import net.minecraft.util.Tuple;
 import dev.emi.trinkets.api.SlotReference;
 import dev.emi.trinkets.api.TrinketsApi;
-*///?}
+^///?}
 
 public final class TrinketsCompat implements ModCompat
 {
@@ -38,17 +38,17 @@ public final class TrinketsCompat implements ModCompat
 			//? if >= 26.2 {
 			return TrinketsApi.getAttachment(livingEntity).findFirst(itemStackPredicate).map(TrinketSlotAccess::get).orElse(null);
 			//?} else if >= 26.1 {
-			/*List<Tuple<TrinketSlotAccess, ItemStack>> res = TrinketsApi.getAttachment(livingEntity).getEquipped(itemStackPredicate);
+			/^List<Tuple<TrinketSlotAccess, ItemStack>> res = TrinketsApi.getAttachment(livingEntity).getEquipped(itemStackPredicate);
 			return !res.isEmpty() ? res.get(0).getB() : null;
-			*///?} else {
-			/*return TrinketsApi.getTrinketComponent(livingEntity).map(component -> {
+			^///?} else {
+			/^return TrinketsApi.getTrinketComponent(livingEntity).map(component -> {
 				List<Tuple<SlotReference, ItemStack>> res = component.getEquipped(itemStackPredicate);
 				return !res.isEmpty() ? res.get(0).getB():null;
 			}).orElse(null);
-			*///?}
+			^///?}
 		}
 
 		return null;
 	}
 }
-//?}
+*///?}

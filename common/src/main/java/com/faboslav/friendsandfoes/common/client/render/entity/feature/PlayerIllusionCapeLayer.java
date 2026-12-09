@@ -138,11 +138,11 @@ public class PlayerIllusionCapeLayer extends RenderLayer<PlayerIllusionEntity, P
 					double h = Mth.sin(g * (float) (Math.PI / 180.0));
 					double i = -Mth.cos(g * (float) (Math.PI / 180.0));
 					float j = (float)e * 10.0F;
-					j = Mth.clamp(j, -6.0F, 32.0F);
+					j = Math.clamp(j, -6.0F, 32.0F);
 					float k = (float)(d * h + f * i) * 100.0F;
-					k = Mth.clamp(k, 0.0F, 150.0F);
+					k = Math.clamp(k, 0.0F, 150.0F);
 					float l = (float)(d * i - f * h) * 100.0F;
-					l = Mth.clamp(l, -20.0F, 20.0F);
+					l = Math.clamp(l, -20.0F, 20.0F);
 					if (k < 0.0F) {
 						k = 0.0F;
 					}

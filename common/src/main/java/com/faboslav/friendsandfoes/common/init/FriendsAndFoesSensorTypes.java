@@ -8,9 +8,9 @@ import com.faboslav.friendsandfoes.common.entity.ai.brain.sensor.BarnacleAttacka
 import com.faboslav.friendsandfoes.common.entity.ai.brain.sensor.BarnacleSpecificSensor;
 import com.faboslav.friendsandfoes.common.entity.ai.brain.sensor.GlareSpecificSensor;
 import com.faboslav.friendsandfoes.common.entity.ai.brain.sensor.PenguinSpecificSensor;
-import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistry;
+import com.faboslav.friendsandfoes.common.registry.RegistryEntry;
+import com.faboslav.friendsandfoes.common.registry.RegistryProvider;
+import com.faboslav.friendsandfoes.common.registry.RegistryProviders;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.ai.sensing.SensorType;
 import net.minecraft.world.entity.ai.sensing.TemptingSensor;
@@ -26,7 +26,7 @@ import com.faboslav.friendsandfoes.common.entity.ai.brain.sensor.CopperGolemSpec
 @SuppressWarnings({"deprecation", "unchecked"})
 public final class FriendsAndFoesSensorTypes
 {
-	public static final ResourcefulRegistry<SensorType<?>> SENSOR_TYPES = ResourcefulRegistries.create(BuiltInRegistries.SENSOR_TYPE, FriendsAndFoes.MOD_ID);
+	public static final RegistryProvider<SensorType<?>> SENSOR_TYPES = RegistryProviders.create(BuiltInRegistries.SENSOR_TYPE, FriendsAndFoes.MOD_ID);
 
 	//? if <= 1.21.8 {
 	/*public static final RegistryEntry<SensorType<TemptingSensor>> COPPER_GOLEM_TEMPTATIONS = SENSOR_TYPES.register("copper_golem_temptations", () -> new SensorType<>(() -> {

@@ -1,9 +1,9 @@
 package com.faboslav.friendsandfoes.forge.platform;
 
 import com.faboslav.friendsandfoes.common.init.FriendsAndFoesStructureProcessorTypes;
+import com.faboslav.friendsandfoes.common.registry.RegistryEntry;
 import com.faboslav.friendsandfoes.forge.world.processor.IceologerCabinArmorStandProcessor;
 import com.faboslav.friendsandfoes.forge.world.processor.IllusionerShackItemFrameProcessor;
-import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 
 public final class ProcessorTypes implements com.faboslav.friendsandfoes.common.platform.ProcessorTypes

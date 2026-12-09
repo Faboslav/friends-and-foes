@@ -2,9 +2,9 @@ package com.faboslav.friendsandfoes.common.init;
 
 import com.faboslav.friendsandfoes.common.FriendsAndFoes;
 import com.faboslav.friendsandfoes.common.events.AddItemGroupEntriesEvent;
-import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistry;
+import com.faboslav.friendsandfoes.common.registry.RegistryEntry;
+import com.faboslav.friendsandfoes.common.registry.RegistryProvider;
+import com.faboslav.friendsandfoes.common.registry.RegistryProviders;
 
 import java.util.*;
 import java.util.function.Supplier;
@@ -27,7 +27,7 @@ import net.minecraft.world.item.component.CustomData;
 @SuppressWarnings({"deprecation", "unchecked"})
 public class FriendsAndFoesItemGroups
 {
-	public static final ResourcefulRegistry<CreativeModeTab> ITEM_GROUPS = ResourcefulRegistries.create(BuiltInRegistries.CREATIVE_MODE_TAB, FriendsAndFoes.MOD_ID);
+	public static final RegistryProvider<CreativeModeTab> ITEM_GROUPS = RegistryProviders.create(BuiltInRegistries.CREATIVE_MODE_TAB, FriendsAndFoes.MOD_ID);
 
 	public static final RegistryEntry<CreativeModeTab> MAIN_TAB = ITEM_GROUPS.register("main_tab", () ->
 		CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)

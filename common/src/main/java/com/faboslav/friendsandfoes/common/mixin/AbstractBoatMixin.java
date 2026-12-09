@@ -60,15 +60,30 @@ public abstract class AbstractBoatMixin implements BoatEntityAccess
 
 	@WrapOperation(
 		method = "controlBoat",
-		at = @At(value = "INVOKE", target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;")
+		//? if >= 26.4 {
+		at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/vehicle/boat/AbstractBoat;addDeltaMovement(DDD)V")
+		//?} else {
+		/*at = @At(value = "INVOKE", target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;")
+		*///?}
 	)
-	private Vec3 friendsandfoes$applyAbstractBoatSpeedEffect(
+	//? if >= 26.4 {
+	private void friendsandfoes$applyAbstractBoatSpeedEffect(
+		AbstractBoat instance,
+		double x,
+		double y,
+		double z,
+		Operation<Void> original
+	)
+	//?} else {
+	/*private Vec3 friendsandfoes$applyAbstractBoatSpeedEffect(
 		Vec3 instance,
 		double x,
 		double y,
 		double z,
 		Operation<Vec3> original
-	) {
+	)
+	*///?}
+	{
 		double multiplier = 1.0D;
 
 		//? if >= 1.21.4 {
@@ -84,6 +99,10 @@ public abstract class AbstractBoatMixin implements BoatEntityAccess
 			multiplier += bonusPerLevel * (amplifier + 1);
 		}
 
-		return original.call(instance, x * multiplier, y, z * multiplier);
+		//? if >= 26.4 {
+		original.call(instance, x * multiplier, y, z * multiplier);
+		//?} else {
+		/*return original.call(instance, x * multiplier, y, z * multiplier);
+		*///?}
 	}
 }

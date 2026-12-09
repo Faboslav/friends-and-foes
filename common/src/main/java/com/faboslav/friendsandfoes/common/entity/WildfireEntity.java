@@ -29,7 +29,6 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
@@ -39,6 +38,12 @@ import java.util.ArrayList;
 
 //? if <= 1.21.11 {
 /*import com.mojang.serialization.Dynamic;
+*///?}
+
+//? if >= 26.4 {
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+//?} else {
+/*import net.minecraft.world.level.block.SoundType;
 *///?}
 
 //? if >= 26.1 {
@@ -226,8 +231,13 @@ public final class WildfireEntity extends Monster
 		}
 
 		BlockState blockState = this.level().getBlockState(pos.above());
-		SoundType blockSoundGroup = blockState.is(BlockTags.INSIDE_STEP_SOUND_BLOCKS) ? blockState.getSoundType():state.getSoundType();
+		//? if >= 26.4 {
+		BlockSoundSet blockSoundGroup = blockState.is(BlockTags.INSIDE_STEP_SOUND_BLOCKS) ? blockState.getSounds(this.level()):state.getSounds(this.level());
+		this.playSound(FriendsAndFoesSoundEvents.ENTITY_WILDFIRE_STEP.get(), blockSoundGroup.volume() * 0.15F, blockSoundGroup.pitch());
+		//?} else {
+		/*SoundType blockSoundGroup = blockState.is(BlockTags.INSIDE_STEP_SOUND_BLOCKS) ? blockState.getSoundType():state.getSoundType();
 		this.playSound(FriendsAndFoesSoundEvents.ENTITY_WILDFIRE_STEP.get(), blockSoundGroup.getVolume() * 0.15F, blockSoundGroup.getPitch());
+		*///?}
 
 
 	}

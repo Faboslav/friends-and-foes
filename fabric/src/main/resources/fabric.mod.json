@@ -42,8 +42,7 @@
 	"depends": {
 		"minecraft": ">=${minMinecraftVersion}",
 		"fabricloader": ">=0.19.0",
-		"fabric-api": "*",
-		"resourcefullib": ">=${resourcefulLibLibVersion}"
+		"fabric-api": "*"
 	},
 	"recommends": {
 		"yet_another_config_lib_v3": "*",
@@ -67,7 +66,6 @@
 		"mc-publish": {
 			"dependencies": [
 				"fabric-api(required){curseforge:306612}{modrinth:P7dR8mSH}",
-				"resourcefullib(required){curseforge:570073}{modrinth:G1hIVOrD}",
 				"yet_another_config_lib_v3(optional){curseforge:667299}{modrinth:1eAoo2KR}",
 				"modmenu(optional){curseforge:308702}{modrinth:mOgUt4GM}"
 			]

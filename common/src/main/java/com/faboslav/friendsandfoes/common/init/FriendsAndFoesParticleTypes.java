@@ -4,9 +4,9 @@ import com.faboslav.friendsandfoes.common.FriendsAndFoes;
 import com.faboslav.friendsandfoes.common.client.particle.FreezingTotemParticle;
 import com.faboslav.friendsandfoes.common.client.particle.IllusionTotemParticle;
 import com.faboslav.friendsandfoes.common.events.client.RegisterParticlesEvent;
-import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistry;
+import com.faboslav.friendsandfoes.common.registry.RegistryEntry;
+import com.faboslav.friendsandfoes.common.registry.RegistryProvider;
+import com.faboslav.friendsandfoes.common.registry.RegistryProviders;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -18,7 +18,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 @SuppressWarnings({"deprecation", "unchecked"})
 public final class FriendsAndFoesParticleTypes
 {
-	public static final ResourcefulRegistry<ParticleType<?>> PARTICLE_TYPES = ResourcefulRegistries.create(BuiltInRegistries.PARTICLE_TYPE, FriendsAndFoes.MOD_ID);
+	public static final RegistryProvider<ParticleType<?>> PARTICLE_TYPES = RegistryProviders.create(BuiltInRegistries.PARTICLE_TYPE, FriendsAndFoes.MOD_ID);
 
 	public static final RegistryEntry<SimpleParticleType> TOTEM_OF_FREEZING = PARTICLE_TYPES.register("totem_of_freezing", () -> new SimpleParticleType(false));
 	public static final RegistryEntry<SimpleParticleType> TOTEM_OF_ILLUSION = PARTICLE_TYPES.register("totem_of_illusion", () -> new SimpleParticleType(false));

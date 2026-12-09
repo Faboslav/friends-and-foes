@@ -2,9 +2,9 @@ package com.faboslav.friendsandfoes.common.init;
 
 //? if >=1.21.1 {
 import com.faboslav.friendsandfoes.common.FriendsAndFoes;
-import com.teamresourceful.resourcefullib.common.registry.HolderRegistryEntry;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistry;
+import com.faboslav.friendsandfoes.common.registry.HolderRegistryEntry;
+import com.faboslav.friendsandfoes.common.registry.RegistryProvider;
+import com.faboslav.friendsandfoes.common.registry.RegistryProviders;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.saveddata.maps.MapDecorationType;
 
@@ -13,7 +13,7 @@ import net.minecraft.world.level.saveddata.maps.MapDecorationType;
  */
 public final class FriendsAndFoesMapDecorationTypes
 {
-	public static final ResourcefulRegistry<MapDecorationType> MAP_DECORATION_TYPES = ResourcefulRegistries.create(BuiltInRegistries.MAP_DECORATION_TYPE, FriendsAndFoes.MOD_ID);
+	public static final RegistryProvider<MapDecorationType> MAP_DECORATION_TYPES = RegistryProviders.create(BuiltInRegistries.MAP_DECORATION_TYPE, FriendsAndFoes.MOD_ID);
 
 	public static final HolderRegistryEntry<MapDecorationType> CITADEL = MAP_DECORATION_TYPES.registerHolder("citadel", () -> new MapDecorationType(
 		FriendsAndFoes.makeID("citadel"),

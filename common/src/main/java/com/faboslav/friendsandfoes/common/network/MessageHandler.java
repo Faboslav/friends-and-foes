@@ -4,19 +4,9 @@ import com.faboslav.friendsandfoes.common.FriendsAndFoes;
 import com.faboslav.friendsandfoes.common.network.packet.MoobloomVariantsSyncPacket;
 import com.faboslav.friendsandfoes.common.network.packet.TotemEffectPacket;
 
-//? if >= 1.21.1 {
-import com.teamresourceful.resourcefullib.common.network.Network;
-//?} else {
-/*import com.teamresourceful.resourcefullib.common.network.NetworkChannel;
-*///?}
-
 public final class MessageHandler
 {
-	//? if >= 1.21.1 {
-	public static final Network DEFAULT_CHANNEL = new Network(FriendsAndFoes.makeID("networking"), 1);
-	//?} else {
-	/*public static final NetworkChannel DEFAULT_CHANNEL = new NetworkChannel(FriendsAndFoes.MOD_ID, 1, "networking");
-	*///?}
+	public static final NetworkChannel DEFAULT_CHANNEL = new NetworkChannel(FriendsAndFoes.makeID("networking"), 1);
 
 	public static void init() {
 		DEFAULT_CHANNEL.register(MoobloomVariantsSyncPacket.TYPE);

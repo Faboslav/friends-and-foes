@@ -43,8 +43,19 @@ import net.minecraft.util.profiling.ProfilerFiller;
 @Mixin(ServerLevel.class)
 public abstract class ServerWorldMixin extends Level implements WorldGenLevel
 {
-	//? if >=1.21.3 {
+	//? if >= 26.4 {
 	protected ServerWorldMixin(
+		WritableLevelData levelData,
+		ResourceKey<Level> dimension,
+		RegistryAccess registryAccess,
+		Holder<DimensionType> dimensionTypeRegistration,
+		boolean isClientSide,
+		int maxChainedNeighborUpdates
+	) {
+		super(levelData, dimension, registryAccess, dimensionTypeRegistration, isClientSide, maxChainedNeighborUpdates);
+	}
+	//?} else if >=1.21.3 {
+	/*protected ServerWorldMixin(
 		WritableLevelData levelData,
 		ResourceKey<Level> dimension,
 		RegistryAccess registryAccess,
@@ -56,7 +67,7 @@ public abstract class ServerWorldMixin extends Level implements WorldGenLevel
 	) {
 		super(levelData, dimension, registryAccess, dimensionTypeRegistration, isClientSide, isDebug, biomeZoomSeed, maxChainedNeighborUpdates);
 	}
-	//?} else {
+	*///?} else {
 	/*protected ServerWorldMixin(
 		WritableLevelData properties,
 		ResourceKey<Level> registryRef,

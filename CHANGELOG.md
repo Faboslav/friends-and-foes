@@ -1,3 +1,8 @@
+## 5.0.7
+
+- Ported to 26.4
+- Removed Resourceful Lib dependency
+
 ## 5.0.6
 
 - Fixed server crash when copper golem fully oxidizes

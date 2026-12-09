@@ -74,9 +74,17 @@ public final class MaulerBurrowDownGoal extends Goal
 		this.mauler.setPermanentlyInvulnerable(true);
 
 		if (this.blockUnderMauler == Blocks.SAND || this.blockUnderMauler == Blocks.RED_SAND) {
-			this.soundForBlockUnderMauler = SoundEvents.SAND_BREAK;
+			//? if >= 26.4 {
+			this.soundForBlockUnderMauler = SoundEvents.SAND.breakSound().orElseThrow().value();
+			//?} else {
+			/*this.soundForBlockUnderMauler = SoundEvents.SAND_BREAK;
+			*///?}
 		} else {
-			this.soundForBlockUnderMauler = SoundEvents.GRASS_BREAK;
+			//? if >= 26.4 {
+			this.soundForBlockUnderMauler = SoundEvents.GRASS.breakSound().orElseThrow().value();
+			//?} else {
+			/*this.soundForBlockUnderMauler = SoundEvents.GRASS_BREAK;
+			*///?}
 		}
 	}
 

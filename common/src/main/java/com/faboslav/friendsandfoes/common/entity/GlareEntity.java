@@ -26,7 +26,6 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
@@ -65,6 +64,14 @@ import java.util.function.Predicate;
 
 //? if < 26.2 {
 /*import net.minecraft.world.entity.animal.FlyingAnimal;
+*///?}
+
+//? if >= 26.4 {
+import net.minecraft.core.Holder;
+
+import java.util.List;
+//?} else {
+/*import net.minecraft.tags.TagKey;
 *///?}
 
 //? if <= 1.21.11 {
@@ -685,7 +692,12 @@ public final class GlareEntity extends TamableAnimal
 	*///?}
 
 	@Override
-	protected void jumpInLiquid(TagKey<Fluid> tagKey) {
+	//? if >= 26.4 {
+	protected void jumpInLiquid(List<Holder<Fluid>> fluidTypes)
+	//?} else {
+	/*protected void jumpInLiquid(TagKey<Fluid> tagKey)
+	*///?}
+	{
 		this.setDeltaMovement(this.getDeltaMovement().add(0.0, 0.01, 0.0));
 	}
 
@@ -696,7 +708,12 @@ public final class GlareEntity extends TamableAnimal
 	}*///?}
 
 	@Override
-	protected void checkFallDamage(double heightDifference, boolean onGround, BlockState landedState, BlockPos landedPosition) {
+	//? if >= 26.4 {
+	protected void checkFallDamage(boolean onGround, BlockState landedState, BlockPos landedPosition)
+	//?} else {
+	/*protected void checkFallDamage(double heightDifference, boolean onGround, BlockState landedState, BlockPos landedPosition)
+	*///?}
+	{
 	}
 
 	@Override

@@ -11,6 +11,7 @@ import com.faboslav.friendsandfoes.common.world.spawner.IllusionerSpawner;
 import com.faboslav.friendsandfoes.neoforge.init.FriendsAndFoesBiomeModifiers;
 import com.faboslav.friendsandfoes.neoforge.mixin.FireBlockAccessor;
 import com.faboslav.friendsandfoes.neoforge.platform.EntitySerializers;
+import com.faboslav.friendsandfoes.neoforge.platform.NetworkPlatform;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
@@ -31,6 +32,7 @@ import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 //? if >=1.21.4 {
 import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
@@ -76,6 +78,7 @@ public final class FriendsAndFoesNeoForge
 		modEventBus.addListener(FriendsAndFoesNeoForge::onRegisterAttributes);
 		modEventBus.addListener(FriendsAndFoesNeoForge::onRegisterSpawnRestrictions);
 		modEventBus.addListener(FriendsAndFoesNeoForge::onAddItemGroupEntries);
+		modEventBus.addListener(FriendsAndFoesNeoForge::onRegisterPayloadHandlers);
 
 		EntitySerializers.ENTITY_DATA_SERIALIZERS.register(modEventBus);
 	}
@@ -169,6 +172,10 @@ public final class FriendsAndFoesNeoForge
 				event.register(type, placement.location(), placement.heightmap(), placement.predicate(), RegisterSpawnPlacementsEvent.Operation.AND);
 			}
 		};
+	}
+
+	private static void onRegisterPayloadHandlers(RegisterPayloadHandlersEvent event) {
+		NetworkPlatform.onRegisterPayloadHandlers(event);
 	}
 
 	private static void initSpawners(final LevelEvent.Load event) {

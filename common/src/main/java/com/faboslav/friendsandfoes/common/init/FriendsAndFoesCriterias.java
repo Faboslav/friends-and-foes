@@ -6,9 +6,9 @@ import net.minecraft.advancements.triggers.TameAnimalTrigger;
 import net.minecraft.advancements.triggers.LightningStrikeTrigger;
 
 //? if >= 1.21.1 {
-import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistry;
+import com.faboslav.friendsandfoes.common.registry.RegistryEntry;
+import com.faboslav.friendsandfoes.common.registry.RegistryProvider;
+import com.faboslav.friendsandfoes.common.registry.RegistryProviders;
 import net.minecraft.advancements.triggers.CriterionTrigger;
 import net.minecraft.core.registries.BuiltInRegistries;
 //?} else {
@@ -19,7 +19,7 @@ import net.minecraft.resources.Identifier;
 public final class FriendsAndFoesCriterias
 {
 	//? if >= 1.21.1 {
-	public static final ResourcefulRegistry<CriterionTrigger<?>> CRITERIAS = ResourcefulRegistries.create(BuiltInRegistries.TRIGGER_TYPES, FriendsAndFoes.MOD_ID);
+	public static final RegistryProvider<CriterionTrigger<?>> CRITERIAS = RegistryProviders.create(BuiltInRegistries.TRIGGER_TYPES, FriendsAndFoes.MOD_ID);
 
 	public static final RegistryEntry<TameAnimalTrigger> TAME_GLARE = CRITERIAS.register("tame_glare", () -> new TameAnimalTrigger());
 	public static final RegistryEntry<LightningStrikeTrigger> ACTIVATE_ZOMBIE_HORSE_TRAP = CRITERIAS.register("activate_zombie_horse_trap", () -> new LightningStrikeTrigger());

@@ -1,9 +1,9 @@
 package com.faboslav.friendsandfoes.common.init;
 
 import com.faboslav.friendsandfoes.common.FriendsAndFoes;
-import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistry;
+import com.faboslav.friendsandfoes.common.registry.RegistryEntry;
+import com.faboslav.friendsandfoes.common.registry.RegistryProvider;
+import com.faboslav.friendsandfoes.common.registry.RegistryProviders;
 import com.mojang.serialization.Codec;
 import java.util.Optional;
 import net.minecraft.core.GlobalPos;
@@ -16,7 +16,7 @@ import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 @SuppressWarnings({"deprecation", "unchecked"})
 public final class FriendsAndFoesMemoryModuleTypes
 {
-	public static final ResourcefulRegistry<MemoryModuleType<?>> MEMORY_MODULE_TYPES = ResourcefulRegistries.create(BuiltInRegistries.MEMORY_MODULE_TYPE, FriendsAndFoes.MOD_ID);
+	public static final RegistryProvider<MemoryModuleType<?>> MEMORY_MODULE_TYPES = RegistryProviders.create(BuiltInRegistries.MEMORY_MODULE_TYPE, FriendsAndFoes.MOD_ID);
 
 	//? if <= 1.21.8 {
 	/*public static final RegistryEntry<MemoryModuleType<Boolean>> COPPER_GOLEM_IS_OXIDIZED = MEMORY_MODULE_TYPES.register("copper_golem_is_oxidized", () -> new MemoryModuleType<>(Optional.of(Codec.BOOL)));

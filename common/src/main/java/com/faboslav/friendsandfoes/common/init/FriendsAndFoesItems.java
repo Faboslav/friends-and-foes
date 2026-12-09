@@ -3,13 +3,20 @@ package com.faboslav.friendsandfoes.common.init;
 import com.faboslav.friendsandfoes.common.FriendsAndFoes;
 import com.faboslav.friendsandfoes.common.item.TotemItem;
 import com.faboslav.friendsandfoes.common.platform.PlatformHooks;
+import com.faboslav.friendsandfoes.common.registry.RegistryEntry;
+import com.faboslav.friendsandfoes.common.registry.RegistryProvider;
+import com.faboslav.friendsandfoes.common.registry.RegistryProviders;
 import com.mojang.datafixers.util.Pair;
-import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Block;
+
+//? if >= 26.4 {
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
+//?}
 
 //? if >=26.3 {
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
@@ -43,14 +50,9 @@ import java.util.function.Supplier;
 
 //? if >=1.21.4 {
 import net.minecraft.world.item.equipment.ArmorType;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
-import com.teamresourceful.resourcefullib.common.registry.builtin.ResourcefulItemRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-//?} else {
-/*import com.teamresourceful.resourcefullib.common.registry.ItemLikeResourcefulRegistry;
-import net.minecraft.core.registries.BuiltInRegistries;
-*///?}
+//?}
 
 //? if <1.21.1 {
 /*import com.faboslav.friendsandfoes.common.versions.VersionedRegistryHolder;
@@ -63,11 +65,7 @@ import net.minecraft.sounds.SoundEvent;
 @SuppressWarnings({"deprecation", "unchecked"})
 public final class FriendsAndFoesItems
 {
-	//? if >=1.21.4 {
-	public static final ResourcefulItemRegistry ITEMS = ResourcefulRegistries.createForItems(FriendsAndFoes.MOD_ID);
-	//?} else {
-	/*public static final ItemLikeResourcefulRegistry<Item> ITEMS = new ItemLikeResourcefulRegistry<>(BuiltInRegistries.ITEM, FriendsAndFoes.MOD_ID);
-	*///?}
+	public static final RegistryProvider<Item> ITEMS = RegistryProviders.create(BuiltInRegistries.ITEM, FriendsAndFoes.MOD_ID);
 	private static final List<Pair<Supplier<? extends EntityType<? extends Mob>>, SpawnEggItem>> SPAWN_EGGS = new ArrayList<>();
 
 	public static final Map<Identifier, BooleanSupplier> CONFIG_ITEMS = new HashMap<>();
@@ -180,7 +178,8 @@ public final class FriendsAndFoesItems
 
 	private static RegistryEntry<Item> registerItem(String id, BooleanSupplier isEnabled, Function<Item.Properties, Item> factory, Supplier<Item.Properties> getter) {
 		//? if >=1.21.4 {
-		var item = ITEMS.register(id, factory, getter);
+		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, FriendsAndFoes.makeID(id));
+		var item = ITEMS.register(id, () -> factory.apply(getter.get().setId(key)));
 		//?} else {
 		/*var item = ITEMS.register(id, () -> factory.apply(getter.get()));
 		*///?}
@@ -196,9 +195,11 @@ public final class FriendsAndFoesItems
 		int secondaryColorIn
 	) {
 		return ITEMS.register(id, () -> {
-			//? if >= 1.21.9 {
-			var spawnEgg = new SpawnEggItem(new Item.Properties().spawnEgg(typeIn.get()).stacksTo(64).setId(ResourceKey.create(Registries.ITEM, FriendsAndFoes.makeID(id))));
-			 //?} else if >=1.21.4 {
+			//? if >= 26.4 {
+			var spawnEgg = new SpawnEggItem(new Item.Properties().spawns(typeIn.get()).dispensed(DispenseBehaviorIds.SPAWN_EGG).stacksTo(64).setId(ResourceKey.create(Registries.ITEM, FriendsAndFoes.makeID(id))));
+			//?} else if >= 1.21.9 {
+			/*var spawnEgg = new SpawnEggItem(new Item.Properties().spawnEgg(typeIn.get()).stacksTo(64).setId(ResourceKey.create(Registries.ITEM, FriendsAndFoes.makeID(id))));
+			 *///?} else if >=1.21.4 {
 			/*var spawnEgg = new SpawnEggItem(typeIn.get(), new Item.Properties().stacksTo(64).setId(ResourceKey.create(Registries.ITEM, FriendsAndFoes.makeID(id))));
 			 *///?} else if =1.21.3 {
 			/*var spawnEgg = new SpawnEggItem(typeIn.get(), primaryColorIn, secondaryColorIn, new Item.Properties().stacksTo(64).setId(ResourceKey.create(Registries.ITEM, FriendsAndFoes.makeID(id))));

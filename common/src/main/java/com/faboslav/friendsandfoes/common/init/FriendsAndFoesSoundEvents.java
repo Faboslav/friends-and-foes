@@ -2,15 +2,15 @@ package com.faboslav.friendsandfoes.common.init;
 
 import com.faboslav.friendsandfoes.common.FriendsAndFoes;
 import com.faboslav.friendsandfoes.common.entity.BarnacleEntity;
-import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistry;
+import com.faboslav.friendsandfoes.common.registry.RegistryEntry;
+import com.faboslav.friendsandfoes.common.registry.RegistryProvider;
+import com.faboslav.friendsandfoes.common.registry.RegistryProviders;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 
 //? if >= 1.21.1 {
-import com.teamresourceful.resourcefullib.common.registry.HolderRegistryEntry;
+import com.faboslav.friendsandfoes.common.registry.HolderRegistryEntry;
 //?}
 
 /**
@@ -19,7 +19,7 @@ import com.teamresourceful.resourcefullib.common.registry.HolderRegistryEntry;
 @SuppressWarnings({"deprecation", "unchecked"})
 public final class FriendsAndFoesSoundEvents
 {
-	public static final ResourcefulRegistry<SoundEvent> SOUND_EVENTS = ResourcefulRegistries.create(BuiltInRegistries.SOUND_EVENT, FriendsAndFoes.MOD_ID);
+	public static final RegistryProvider<SoundEvent> SOUND_EVENTS = RegistryProviders.create(BuiltInRegistries.SOUND_EVENT, FriendsAndFoes.MOD_ID);
 
 	public static final RegistryEntry<SoundEvent> ENTITY_BARNACLE_AMBIENT = registerSoundEvent("entity.barnacle.ambient", BarnacleEntity.AMBIENT_SOUND_RANGE);
 	public static final RegistryEntry<SoundEvent> ENTITY_BARNACLE_ATTACK = registerSoundEvent("entity.barnacle.attack");

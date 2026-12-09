@@ -16,9 +16,9 @@ import net.minecraft.world.item.ArmorMaterial;
 //? if >= 1.21.1 && < 1.21.3 {
 /*import com.faboslav.friendsandfoes.common.FriendsAndFoes;
 import com.faboslav.friendsandfoes.common.versions.VersionedRegistryHolder;
-import com.teamresourceful.resourcefullib.common.registry.HolderRegistryEntry;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistry;
+import com.faboslav.friendsandfoes.common.registry.HolderRegistryEntry;
+import com.faboslav.friendsandfoes.common.registry.RegistryProvider;
+import com.faboslav.friendsandfoes.common.registry.RegistryProviders;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.crafting.Ingredient;
 
@@ -82,8 +82,8 @@ public final class FriendsAndFoesArmorMaterials
 	*///?}
 
 	//? if >= 1.21.1 && < 1.21.3 {
-	/*public static final ResourcefulRegistry<ArmorMaterial> ARMOR_MATERIALS =
-		ResourcefulRegistries.create(BuiltInRegistries.ARMOR_MATERIAL, FriendsAndFoes.MOD_ID);
+	/*public static final RegistryProvider<ArmorMaterial> ARMOR_MATERIALS =
+		RegistryProviders.create(BuiltInRegistries.ARMOR_MATERIAL, FriendsAndFoes.MOD_ID);
 	*///?}
 
 	//? if >= 1.21.3 {

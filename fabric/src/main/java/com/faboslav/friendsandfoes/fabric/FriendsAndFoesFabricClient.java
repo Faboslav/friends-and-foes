@@ -8,7 +8,24 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+
+//? if >= 26.4 {
+import com.faboslav.friendsandfoes.common.events.client.RegisterParticlesEvent;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.particle.ParticleProvider;
+import net.minecraft.client.particle.SpriteSet;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+
+import java.util.function.Function;
+//?} else {
+/*import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+*///?}
 
 //? if <= 1.21.11 {
 /*import com.faboslav.friendsandfoes.common.events.client.RegisterRenderLayersEvent;
@@ -31,7 +48,12 @@ public final class FriendsAndFoesFabricClient implements ClientModInitializer
 
 	private void initEvents() {
 		ClientSetupEvent.EVENT.invoke(new ClientSetupEvent(Runnable::run));
-		RegisterEntityRenderersEvent.EVENT.invoke(new RegisterEntityRenderersEvent(EntityRendererRegistry::register));
+		//? if >= 26.4 {
+		RegisterParticlesEvent.EVENT.invoke(new RegisterParticlesEvent(FriendsAndFoesFabricClient::registerParticle));
+		RegisterEntityRenderersEvent.EVENT.invoke(new RegisterEntityRenderersEvent(FriendsAndFoesFabricClient::registerEntityRenderer));
+		//?} else {
+		/*RegisterEntityRenderersEvent.EVENT.invoke(new RegisterEntityRenderersEvent(EntityRendererRegistry::register));
+		*///?}
 		RegisterEntityLayersEvent.EVENT.invoke(new RegisterEntityLayersEvent((type, supplier) -> ModelLayerRegistry.registerModelLayer(type, supplier::get)));
 
 		//? if <= 1.21.11 {
@@ -42,5 +64,21 @@ public final class FriendsAndFoesFabricClient implements ClientModInitializer
 		^///?}
 		*///?}
 	}
+
+	//? if >= 26.4 {
+	private static <T extends ParticleOptions> void registerParticle(
+		ParticleType<T> type,
+		Function<SpriteSet, ParticleProvider<T>> registration
+	) {
+		ParticleProviderRegistry.getInstance().register(type, registration::apply);
+	}
+
+	private static <T extends Entity> void registerEntityRenderer(
+		EntityType<? extends T> type,
+		EntityRendererProvider<T> factory
+	) {
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, type, factory);
+	}
+	//?}
 }
 

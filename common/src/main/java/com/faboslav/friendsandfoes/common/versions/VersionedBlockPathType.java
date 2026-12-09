@@ -17,7 +17,11 @@ public final class VersionedBlockPathType
 	public static final PathType DOOR_IRON_CLOSED = PathType.DOOR_IRON_CLOSED;
 	public static final PathType DOOR_WOOD_CLOSED = PathType.DOOR_WOOD_CLOSED;
 	public static final PathType DOOR_OPEN = PathType.DOOR_OPEN;
-	public static final PathType COCOA = PathType.COCOA;
+	//? if >= 26.4 {
+	public static final PathType COCOA = PathType.AVOID_IN_AIR;
+	//?} else {
+	/*public static final PathType COCOA = PathType.COCOA;
+	*///?}
 	public static final PathType FENCE = PathType.FENCE;
 	//? if >= 26.1.2 {
 	public static final PathType DANGER_FIRE = PathType.FIRE_IN_NEIGHBOR;

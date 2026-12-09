@@ -7,10 +7,10 @@ import com.faboslav.friendsandfoes.common.entity.*;
 import com.faboslav.friendsandfoes.common.events.lifecycle.AddSpawnBiomeModificationsEvent;
 import com.faboslav.friendsandfoes.common.events.lifecycle.RegisterEntityAttributesEvent;
 import com.faboslav.friendsandfoes.common.events.lifecycle.RegisterEntitySpawnRestrictionsEvent;
-import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
-import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistry;
 import com.faboslav.friendsandfoes.common.platform.CustomSpawnGroup;
+import com.faboslav.friendsandfoes.common.registry.RegistryEntry;
+import com.faboslav.friendsandfoes.common.registry.RegistryProvider;
+import com.faboslav.friendsandfoes.common.registry.RegistryProviders;
 import com.faboslav.friendsandfoes.common.tag.FriendsAndFoesTags;
 import com.faboslav.friendsandfoes.common.versions.VersionedEntityTypeResourceId;
 import com.faboslav.friendsandfoes.common.versions.VersionedSpawnPlacementType;
@@ -26,7 +26,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 @SuppressWarnings({"deprecation", "unchecked"})
 public final class FriendsAndFoesEntityTypes
 {
-	public static final ResourcefulRegistry<EntityType<?>> ENTITY_TYPES = ResourcefulRegistries.create(BuiltInRegistries.ENTITY_TYPE, FriendsAndFoes.MOD_ID);
+	public static final RegistryProvider<EntityType<?>> ENTITY_TYPES = RegistryProviders.create(BuiltInRegistries.ENTITY_TYPE, FriendsAndFoes.MOD_ID);
 	public static boolean previousUseChoiceTypeRegistrations = SharedConstants.CHECK_DATA_FIXER_SCHEMA;
 
 	public static final RegistryEntry<EntityType<BarnacleEntity>> BARNACLE;

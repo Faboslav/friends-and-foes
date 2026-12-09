@@ -187,7 +187,7 @@ public final class BarnacleEntityModel extends EntityModel<BarnacleRenderState>
 			return;
 		}
 
-		this.body.xRot += Mth.clamp(xRot, -MAX_SWIMMING_PITCH, MAX_SWIMMING_PITCH) * Mth.DEG_TO_RAD;
+		this.body.xRot += Math.clamp(xRot, -MAX_SWIMMING_PITCH, MAX_SWIMMING_PITCH) * Mth.DEG_TO_RAD;
 	}
 
 	private boolean updateTentacle(

@@ -105,6 +105,10 @@ jobs:
                     MOD_URL=$(./.github/scripts/get-modrinth-dependency-url.sh "yacl" "${{ steps.gradle-properties.outputs.DEPS_YACL }}-${{ matrix.mod_loader }}" "${{ matrix.mod_loader }}")
                     wget -P run/mods "$MOD_URL"
 
+            -   name: "Disable NeoForge early loading window"
+                if: ${{ matrix.mod_loader == 'neoforge' }}
+                run: mkdir -p run/config && echo "earlyWindowControl = false" > run/config/fml.toml
+
             -   name: "Install software rendering"
                 if: ${{ matrix.software_rendering }}
                 run: |

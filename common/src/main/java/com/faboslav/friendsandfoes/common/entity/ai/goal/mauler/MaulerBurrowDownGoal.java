@@ -33,6 +33,11 @@ public final class MaulerBurrowDownGoal extends Goal
 
 	@Override
 	public boolean canUse() {
+		if (this.mauler.isBurrowedDown()) {
+			this.setBlockUnderMauler();
+			return true;
+		}
+
 		if (
 			this.mauler.isAngry()
 			|| VersionedLevel.isNight(this.mauler.level())

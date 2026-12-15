@@ -301,6 +301,9 @@ public final class GlareEntity extends TamableAnimal
 	public void travel(Vec3 movementInput) {
 		//? if <=1.21.4 {
 		/*if (!this.isControlledByLocalInstance()) {
+			//? if <1.21.3 {
+			/^this.calculateEntityAnimation(false);
+			^///?}
 			return;
 		}
 		*///?}
@@ -318,6 +321,10 @@ public final class GlareEntity extends TamableAnimal
 			this.move(MoverType.SELF, this.getDeltaMovement());
 			this.setDeltaMovement(this.getDeltaMovement().scale(0.9100000262260437));
 		}
+
+		//? if <1.21.3 {
+		/*this.calculateEntityAnimation(false);
+		*///?}
 	}
 
 	@Override

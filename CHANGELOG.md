@@ -1,3 +1,9 @@
+## 5.0.8
+
+- Fixed zombie horse trap related server crash
+- Fixed glare flying animation not playing
+- Fixed maulers getting stuck underground
+
 ## 5.0.7
 
 - Ported to 26.4

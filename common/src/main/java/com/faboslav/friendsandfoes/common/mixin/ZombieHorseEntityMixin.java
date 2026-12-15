@@ -76,8 +76,6 @@ public abstract class ZombieHorseEntityMixin extends ZombieHorseAbstractHorseEnt
 
 		if (isTrapped) {
 			this.goalSelector.addGoal(1, this.friendsandfoes_trapTriggerGoal);
-		} else {
-			this.goalSelector.removeGoal(this.friendsandfoes_trapTriggerGoal);
 		}
 	}
 }

@@ -44,6 +44,10 @@ public final class ZombieHorseTrapTriggerGoal extends Goal
 	}
 
 	public boolean canUse() {
+		if (!((ZombieHorseEntityAccess) this.zombieHorse).friendsandfoes_isTrapped()) {
+			return false;
+		}
+
 		Player closestPlayer = this.zombieHorse.level().getNearestPlayer(
 			this.zombieHorse.getX(),
 			this.zombieHorse.getY(),

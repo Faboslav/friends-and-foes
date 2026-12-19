@@ -1,3 +1,7 @@
+## 5.0.9
+
+- Fixed citadel structure generation crash in the nether
+
 ## 5.0.8
 
 - Fixed zombie horse trap related server crash

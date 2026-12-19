@@ -129,7 +129,7 @@ jobs:
 
             -   name: Run ${{ matrix.version }} ${{ matrix.mod_loader }} client
                 if: ${{ steps.runtime-test-mod.outputs.available == 'true' }}
-                uses: headlesshq/mc-runtime-test@dfc8a2a0145f723b01abda5e1cf59eaba516d128 # v5.0.0
+                uses: headlesshq/mc-runtime-test@1b891c928eeadfcff3009fbb169b11e15bfd29b5 # v5.1.0
                 with:
                     mc: ${{ matrix.version }}
                     modloader: ${{ matrix.mod_loader }}

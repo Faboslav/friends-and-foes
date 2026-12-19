@@ -11,7 +11,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.levelgen.NoiseColumn;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
@@ -23,6 +22,9 @@ import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.pools.alias.PoolAliasLookup;
 //?}
 import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
+//? if < 26.4 {
+/*import net.minecraft.world.level.block.state.BlockState;
+*///?}
 
 public final class CitadelStructure extends Structure
 {
@@ -115,11 +117,17 @@ public final class CitadelStructure extends Structure
 				NoiseColumn blockView = context.chunkGenerator().getBaseColumn(xOffset + blockPos.getX(), zOffset + blockPos.getZ(), context.heightAccessor(), context.randomState());
 				for (int yOffset = 0; yOffset <= 53; yOffset += 5) {
 					mutable.set(blockPos).move(xOffset, yOffset, zOffset);
-					BlockState state = blockView.getBlock(mutable.getY());
+					//? if >= 26.4 {
+					if (blockView.isSolid(mutable.getY())) {
+						return false;
+					}
+					//?} else {
+					/*BlockState state = blockView.getBlock(mutable.getY());
 
 					if (!state.isAir() && state.getFluidState().isEmpty()) {
 						return false;
 					}
+					*///?}
 				}
 			}
 		}
